@@ -42,7 +42,7 @@ const types = Array.from(new Set(allEntriesSorted.map((e) => e.type))).sort();
 const totalCitations = allEntriesSorted.reduce((sum, e) => sum + (e.cite || 0), 0);
 const totalPapers = allEntriesSorted.length;
 const hIndex = 11;
-const i10Index = 11;
+const i10Index = 12;
 
 const media: Array<[string, string, string]> = [
   [
@@ -84,12 +84,12 @@ const media: Array<[string, string, string]> = [
 
 const awards: Array<[string, string, string]> = [
   [
-    'WCU Provost\'s Research Grant for "Closing the Gap Between AI-Generated and Instructor-Made Lecture Videos in Upper-Level STEM Courses: A Grounded, Instructor-in-the-Loop Pipeline" ($9,962, PI)',
+    'WCU Provost\'s Research Grant for "Closing the Gap Between AI-Generated and Instructor-Made Lecture Videos in Upper-Level STEM Courses: A Grounded, Instructor-in-the-Loop Pipeline" ($9,962, PI; Co-PI: Zhongping Huang)',
     "2026",
     "",
   ],
   [
-    'PASSHE Faculty Professional Development Council (FPDC) Grant for "Reconstructing Student Thought Processes Through AI-Powered Analysis of Programming Submission Trajectories" ($9,372)',
+    'PASSHE Faculty Professional Development Council (FPDC) Grant for "Reconstructing Student Thought Processes Through AI-Powered Analysis of Programming Submission Trajectories" ($9,372, Co-PI)',
     "2026",
     "",
   ],
@@ -139,6 +139,7 @@ const awards: Array<[string, string, string]> = [
 ];
 
 const softwareSecurityYears = [
+  "Fall 2026",
   "Fall 2024",
   "Fall 2023",
   "Fall 2022",
@@ -300,6 +301,9 @@ const malwareYears = [
             <a href="/static/files/CV.pdf" class="inline-flex items-center gap-1.5 px-3 py-1.5 text-sm rounded-lg bg-gray-800 dark:bg-gray-700 text-white hover:bg-gray-900 dark:hover:bg-gray-600 transition-colors">
               <i data-lucide="file-text" class="w-4 h-4"></i> CV
             </a>
+            <a href="https://hard-lab.pages.dev/" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-1.5 px-3 py-1.5 text-sm rounded-lg border border-gray-300 dark:border-gray-600 hover:bg-gray-50 dark:hover:bg-gray-800 transition-colors">
+              <i data-lucide="flask-conical" class="w-4 h-4"></i> HARD Lab
+            </a>
             <a href="https://scholar.google.com/citations?user=DDLTYpAAAAAJ&hl=en" target="_blank" class="inline-flex items-center gap-1.5 px-3 py-1.5 text-sm rounded-lg border border-gray-300 dark:border-gray-600 hover:bg-gray-50 dark:hover:bg-gray-800 transition-colors">
               <i data-lucide="graduation-cap" class="w-4 h-4"></i> Google Scholar
             </a>
@@ -361,7 +365,8 @@ const malwareYears = [
         </h2>
         <ul class="space-y-2 text-sm leading-relaxed">
           <li class="flex items-start gap-3"><span class="flex-shrink-0 w-16 text-xs font-semibold text-gray-500 dark:text-gray-400 mt-0.5">2026</span><span>Awarded a <strong>WCU Provost's Research Grant</strong> ($9,962) for a grounded, instructor-in-the-loop pipeline to close the gap between AI-generated and instructor-made lecture videos in upper-level STEM courses</span></li>
-          <li class="flex items-start gap-3"><span class="flex-shrink-0 w-16 text-xs font-semibold text-gray-500 dark:text-gray-400 mt-0.5">2026</span><span>Awarded a <strong>PASSHE FPDC Grant</strong> ($9,372) for AI-powered analysis of programming submission trajectories</span></li>
+          <li class="flex items-start gap-3"><span class="flex-shrink-0 w-16 text-xs font-semibold text-gray-500 dark:text-gray-400 mt-0.5">2026</span><span>Paper <strong>"Dual-Model RAG for Grounded Student Support"</strong> presented at the 42nd Annual CCSC Eastern Conference (Bowie State University, October 2026)</span></li>
+          <li class="flex items-start gap-3"><span class="flex-shrink-0 w-16 text-xs font-semibold text-gray-500 dark:text-gray-400 mt-0.5">2026</span><span>Awarded a <strong>PASSHE FPDC Grant</strong> ($9,372, Co-PI) for AI-powered analysis of programming submission trajectories</span></li>
           <li class="flex items-start gap-3"><span class="flex-shrink-0 w-16 text-xs font-semibold text-gray-500 dark:text-gray-400 mt-0.5">2026</span><span>Served as <strong>Security Contest Chair</strong> at <a href="https://pacise26.badgerctf.com/" target="_blank" class="text-gray-900 dark:text-gray-100 underline underline-offset-2 hover:underline">PACISE'26</a>, running the CTF on the self-built BadgerCTF platform</span></li>
           <li class="flex items-start gap-3"><span class="flex-shrink-0 w-16 text-xs font-semibold text-gray-500 dark:text-gray-400 mt-0.5">2025</span><span><strong>Promoted to Full Professor</strong> of Computer Science</span></li>
           <li class="flex items-start gap-3"><span class="flex-shrink-0 w-16 text-xs font-semibold text-gray-500 dark:text-gray-400 mt-0.5">2025</span><span><strong>Best Paper Award</strong> at IEEE TALE 2025 (Macao, China) for RAG-based LLM alignment in the classroom</span></li>
@@ -703,7 +708,7 @@ const malwareYears = [
           Teaching
         </h2>
         <div class="bg-gray-50 dark:bg-gray-800 border border-gray-300 dark:border-gray-600 rounded-xl p-4 mb-4">
-          <p class="text-gray-800 dark:text-gray-200 font-medium">Academic Year 2025-2026: I am on sabbatical leave.</p>
+          <p class="text-gray-800 dark:text-gray-200 font-medium">Fall 2026: CSC 141 Computer Science I, CSC 240 Computer Science III, CSC 472 Software Security</p>
         </div>
         <h3 class="text-lg font-semibold text-gray-800 dark:text-gray-200 mb-3">Previous Courses</h3>
         <div class="grid gap-3 sm:grid-cols-2">
@@ -777,6 +782,8 @@ const malwareYears = [
           Student Mentoring
         </h2>
         <ul class="space-y-3 text-sm leading-relaxed">
+          <li class="flex items-start gap-2"><span class="text-gray-400 mt-1">&#8226;</span><span><strong>Undergraduate research mentor</strong>: David Mathews — funded WCU Summer Undergraduate Research Fellowship (SURF), Spring 2027</span></li>
+          <li class="flex items-start gap-2"><span class="text-gray-400 mt-1">&#8226;</span><span><strong>Doctoral dissertation committee</strong>: Matthew Brenner, proposal defended October 2026</span></li>
           <li class="flex items-start gap-2"><span class="text-gray-400 mt-1">&#8226;</span><span><strong>Graduate research mentee</strong>: Priyanka Logasubramanian — voice conversion models for the project <em>"Developing a High-Fidelity, Zero-Distortion Voice"</em></span></li>
           <li class="flex items-start gap-2"><span class="text-gray-400 mt-1">&#8226;</span><span><strong>M.S. thesis committee</strong>: Matt Boraske, <em>"The Efficacy of Fine-tuning Large Language Models for Interpersonal Conflict Resolution"</em>, defended April 2024</span></li>
           <li class="flex items-start gap-2"><span class="text-gray-400 mt-1">&#8226;</span><span><strong>M.S. thesis committee</strong>: Akash Kumar, <em>"Playing Pong Using Q-Learning"</em>, defended December 2021</span></li>
