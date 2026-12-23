@@ -1,0 +1,236 @@
+---
+// Seasonal decorations. Everything is hidden unless <html> has the "holiday"
+// class, which part="init" sets between Dec 1 and Jan 6 (visitor's local date).
+// Preview any time of year with ?holiday=1.
+interface Props {
+  part: "init" | "toggle" | "lights" | "holly" | "greeting" | "trees" | "snow";
+}
+const { part } = Astro.props;
+
+// Light string: swags of 160px, four bulbs each, wide enough for 4K screens.
+const SWAG = 160;
+const SWAGS = 24;
+const WIDTH = SWAG * SWAGS;
+const wire =
+  "M0 2" + Array.from({ length: SWAGS }, () => ` q${SWAG / 2} 26 ${SWAG} 0`).join("");
+const COLORS = ["#dc2626", "#f59e0b", "#16a34a", "#2563eb"];
+const bulbs = COLORS.map((color, c) => ({
+  color,
+  points: Array.from({ length: SWAGS }, (_, s) => {
+    const t = (c + 0.5) / COLORS.length;
+    return { x: (s + t) * SWAG, y: 2 + 52 * t * (1 - t) };
+  }),
+}));
+
+// Tree line: [x, height, shade]
+const trees: Array<[number, number, number]> = [
+  [40, 44, 1], [82, 62, 0], [128, 38, 1], [205, 52, 0], [246, 74, 1],
+  [292, 48, 0], [390, 40, 1], [428, 58, 0], [520, 86, 2], [610, 54, 0],
+  [652, 42, 1], [742, 50, 0], [786, 70, 1], [830, 46, 0], [905, 60, 1],
+  [950, 40, 0], [988, 54, 1],
+];
+const tier = (x: number, top: number, half: number, h: number) =>
+  `M${x} ${top}L${x + half} ${top + h}H${x - half}Z`;
+---
+
+{part === "init" && (
+  <script is:inline>
+    (function () {
+      var now = new Date();
+      var m = now.getMonth();
+      var inSeason = m === 11 || (m === 0 && now.getDate() <= 6);
+      if (!inSeason && !/[?&]holiday=1(&|$)/.test(location.search)) return;
+      var root = document.documentElement;
+      root.classList.add("holiday-season");
+      var off = false;
+      try { off = localStorage.getItem("holiday") === "off"; } catch (e) {}
+      if (!off) root.classList.add("holiday");
+    })();
+  </script>
+)}
+
+{part === "toggle" && (
+  <button
+    id="holiday-toggle"
+    type="button"
+    class="holiday-toggle p-2 rounded-full hover:bg-gray-100 dark:hover:bg-gray-800 transition-colors"
+    aria-label="Holiday decorations"
+    title="Holiday decorations"
+    aria-pressed="true"
+  >
+    <i data-lucide="snowflake" class="w-5 h-5"></i>
+  </button>
+)}
+
+{part === "lights" && (
+  <div class="holiday-decor holiday-lights" aria-hidden="true">
+    <svg width={WIDTH} height="34" viewBox={`0 0 ${WIDTH} 34`}>
+      <path class="wire" d={wire} />
+      {bulbs.map(({ color, points }, i) => (
+        <g class="bulbs" fill={color} style={`animation-delay:${i * -0.9}s;color:${color}`}>
+          {points.map(({ x, y }) => (
+            <Fragment>
+              <rect class="cap" x={x - 2} y={y - 1} width="4" height="4" rx="1" />
+              <ellipse cx={x} cy={y + 8} rx="3.6" ry="5.4" />
+            </Fragment>
+          ))}
+        </g>
+      ))}
+    </svg>
+  </div>
+)}
+
+{part === "holly" && (
+  <svg class="holiday-decor holiday-holly" viewBox="0 0 64 52" width="64" height="52" aria-hidden="true">
+    <path fill="#15803d" d="M31 31C27 31 26 27 22 28C20 23 16 25 13 21C10 22 7 18 3 17C6 14 6 10 10 10C12 6 16 9 19 6C21 10 25 9 26 14C30 15 28 20 31 22Z" />
+    <path fill="#166534" d="M33 31C37 31 38 27 42 28C44 23 48 25 51 21C54 22 57 18 61 17C58 14 58 10 54 10C52 6 48 9 45 6C43 10 39 9 38 14C34 15 36 20 33 22Z" />
+    <path fill="none" stroke="#86efac" stroke-opacity=".55" stroke-linecap="round" d="M29 28L9 15M35 28L55 15" />
+    <circle cx="27" cy="33" r="6" fill="#dc2626" />
+    <circle cx="38" cy="33" r="6" fill="#b91c1c" />
+    <circle cx="32.5" cy="41" r="6" fill="#ef4444" />
+    <g fill="#fff" fill-opacity=".7"><circle cx="25" cy="31" r="1.4" /><circle cx="36" cy="31" r="1.4" /><circle cx="30.5" cy="39" r="1.4" /></g>
+  </svg>
+)}
+
+{part === "greeting" && (
+  <p class="holiday-decor holiday-greeting text-sm font-medium mt-3">
+    Happy Holidays, and best wishes for the New Year!
+  </p>
+)}
+
+{part === "trees" && (
+  <div class="holiday-decor holiday-trees max-w-5xl mx-auto px-4 sm:px-6" aria-hidden="true">
+    <svg viewBox="0 0 1024 104" width="100%">
+      {trees.map(([x, h, shade]) => {
+        const top = 98 - h;
+        const w = h * 0.3;
+        return (
+          <g>
+            <rect x={x - 2} y="92" width="4" height="9" fill="#78350f" />
+            <path class={`tree tree-${shade}`} d={tier(x, top + h * 0.42, w, h * 0.52) + tier(x, top + h * 0.2, w * 0.8, h * 0.45) + tier(x, top, w * 0.58, h * 0.38)} />
+            {shade !== 2 && <path class="snowcap" d={tier(x, top, w * 0.2, h * 0.13)} />}
+          </g>
+        );
+      })}
+      <path fill="#f59e0b" d="M520 2l2.600 6.400 6.900.5-5.300 4.400 1.700 6.700-5.900-3.700-5.900 3.700 1.700-6.700-5.300-4.400 6.900-.5z" />
+      {[[514, 42, 0], [526, 50, 1], [510, 62, 3], [522, 70, 0], [534, 76, 1], [506, 84, 1], [519, 86, 3]].map(([x, y, c]) => (
+        <circle cx={x} cy={y} r="2.4" fill={["#ef4444", "#fbbf24", "", "#93c5fd"][c]} />
+      ))}
+      <path class="ground" d="M0 101Q256 95 512 100T1024 100" />
+    </svg>
+  </div>
+)}
+
+{part === "snow" && (
+  <canvas id="holiday-snow" class="holiday-decor holiday-snow" aria-hidden="true"></canvas>
+  <script is:inline>
+    (function () {
+      var root = document.documentElement;
+      var canvas = document.getElementById("holiday-snow");
+      var toggle = document.getElementById("holiday-toggle");
+      if (!canvas || !root.classList.contains("holiday-season")) return;
+      var ctx = canvas.getContext("2d");
+      var still = window.matchMedia("(prefers-reduced-motion: reduce)");
+      var flakes = [], w = 0, h = 0, frame = 0, last = 0;
+
+      function resize() {
+        var dpr = Math.min(window.devicePixelRatio || 1, 2);
+        w = window.innerWidth;
+        h = window.innerHeight;
+        canvas.width = w * dpr;
+        canvas.height = h * dpr;
+        ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+        var count = Math.min(60, Math.round(w / 24));
+        while (flakes.length < count) {
+          flakes.push({
+            x: Math.random(), y: Math.random() * h, r: 1 + Math.random() * 2.2,
+            v: 14 + Math.random() * 22, p: Math.random() * 6.28,
+          });
+        }
+        flakes.length = count;
+      }
+
+      function draw(now) {
+        var dt = Math.min((now - last) / 1000, 0.05);
+        last = now;
+        ctx.clearRect(0, 0, w, h);
+        // White snow is invisible on the white theme, so use a pale blue there
+        ctx.fillStyle = root.classList.contains("dark")
+          ? "rgba(255,255,255,.55)" : "rgba(125,165,210,.5)";
+        flakes.forEach(function (f) {
+          f.y += f.v * dt;
+          if (f.y > h + 5) { f.y = -5; f.x = Math.random(); }
+          ctx.beginPath();
+          ctx.arc(f.x * w + Math.sin(now / 1800 + f.p) * 14, f.y, f.r, 0, 6.2832);
+          ctx.fill();
+        });
+        frame = requestAnimationFrame(draw);
+      }
+
+      function sync() {
+        cancelAnimationFrame(frame);
+        var on = root.classList.contains("holiday");
+        if (toggle) toggle.setAttribute("aria-pressed", String(on));
+        if (on && !still.matches && !document.hidden) {
+          last = performance.now();
+          frame = requestAnimationFrame(draw);
+        } else {
+          ctx.clearRect(0, 0, w, h);
+        }
+      }
+
+      if (toggle) {
+        toggle.addEventListener("click", function () {
+          var on = root.classList.toggle("holiday");
+          try { localStorage.setItem("holiday", on ? "on" : "off"); } catch (e) {}
+          sync();
+        });
+      }
+      window.addEventListener("resize", resize);
+      document.addEventListener("visibilitychange", sync);
+      still.addEventListener("change", sync);
+      resize();
+      sync();
+    })();
+  </script>
+)}
+
+<style is:global>
+  html:not(.holiday) .holiday-decor,
+  html:not(.holiday-season) .holiday-toggle { display: none; }
+  html:not(.holiday) .holiday-toggle { opacity: 0.4; }
+
+  /* Out of flow so the page doesn't shift; hangs into main's top padding */
+  .holiday-lights { position: absolute; width: 100%; height: 34px; overflow: hidden; pointer-events: none; }
+  .holiday-lights svg { display: block; max-width: none; }
+  .holiday-lights .wire { fill: none; stroke: #4b5563; stroke-width: 1.2; }
+  .dark .holiday-lights .wire { stroke: #6b7280; }
+  .holiday-lights .cap { fill: #374151; }
+  .holiday-lights .bulbs {
+    filter: drop-shadow(0 0 3px currentColor);
+    animation: holiday-glow 3.6s ease-in-out infinite;
+  }
+  @keyframes holiday-glow { 50% { opacity: 0.45; } }
+
+  .holiday-holly { position: absolute; top: -20px; right: -20px; transform: rotate(12deg); }
+  .holiday-greeting { color: #166534; }
+  .dark .holiday-greeting { color: #86efac; }
+
+  .holiday-trees { margin-top: 2rem; }
+  .holiday-trees svg { display: block; }
+  .holiday-trees + footer { margin-top: 0; }
+  .tree-0 { fill: #166534; }
+  .tree-1 { fill: #3f8f63; }
+  .tree-2 { fill: #14532d; }
+  .dark .tree-2 { fill: #15803d; }
+  .snowcap { fill: #e0ecf8; }
+  .holiday-trees .ground { fill: none; stroke: #cbdcec; stroke-width: 4; stroke-linecap: round; }
+  .dark .holiday-trees .ground { stroke: #64748b; }
+
+  .holiday-snow { position: fixed; inset: 0; width: 100%; height: 100%; z-index: -1; pointer-events: none; }
+
+  @media (prefers-reduced-motion: reduce) {
+    .holiday-lights .bulbs { animation: none; }
+  }
+  @media print { .holiday-decor { display: none; } }
+</style>

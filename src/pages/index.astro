@@ -1,5 +1,6 @@
 ---
 import publications from "../data/publications.json";
+import Holiday from "../components/Holiday.astro";
 
 type Entry = {
   id: number;
@@ -188,6 +189,8 @@ const malwareYears = [
       })();
     </script>
 
+    <Holiday part="init" />
+
     <!-- Tailwind CSS via CDN -->
     <script is:inline src="https://cdn.tailwindcss.com"></script>
     <script is:inline>
@@ -255,9 +258,11 @@ const malwareYears = [
             <i data-lucide="sun" class="w-5 h-5 hidden dark:block"></i>
             <i data-lucide="moon" class="w-5 h-5 block dark:hidden"></i>
           </button>
+          <Holiday part="toggle" />
         </div>
       </div>
     </nav>
+    <Holiday part="lights" />
 
     <main class="max-w-5xl mx-auto px-4 sm:px-6 py-8">
       <!-- ===== HERO / PROFILE ===== -->
@@ -265,7 +270,8 @@ const malwareYears = [
         id="about"
         class="flex flex-col sm:flex-row items-center sm:items-start gap-8 mb-12"
       >
-        <div class="flex-shrink-0">
+        <div class="flex-shrink-0 relative">
+          <Holiday part="holly" />
           <picture>
             <source srcset="/static/images/si.webp" type="image/webp" />
             <img
@@ -288,6 +294,8 @@ const malwareYears = [
           <p class="text-sm font-medium text-gray-700 dark:text-gray-300 mt-1">
             Founder of <a href="https://www.chenaisolutions.us/" target="_blank" rel="noopener noreferrer" class="text-blue-600 hover:underline dark:text-blue-400">Chen AI Solutions LLC</a>
           </p>
+
+          <Holiday part="greeting" />
 
           <!-- Quick links -->
           <div class="flex flex-wrap justify-center sm:justify-start gap-2 mt-4">
@@ -791,6 +799,7 @@ const malwareYears = [
       </section>
     </main>
 
+    <Holiday part="trees" />
     <!-- Footer -->
     <footer class="border-t border-gray-200 dark:border-gray-700 py-6 mt-8">
       <div class="max-w-5xl mx-auto px-4 sm:px-6 text-center text-sm text-gray-500 dark:text-gray-400">
@@ -799,6 +808,8 @@ const malwareYears = [
         Tailwind CSS, deployed on Cloudflare Pages
       </div>
     </footer>
+
+    <Holiday part="snow" />
 
     <!-- Client-side logic: icons, dark mode, publication filtering, email copy -->
     <script is:inline>
